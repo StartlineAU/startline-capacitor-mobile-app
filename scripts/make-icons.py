@@ -15,7 +15,6 @@ from PIL import Image, ImageDraw
 BACKGROUND = (0x14, 0x14, 0x14, 255)
 GREEN = (0xB3, 0xE1, 0x53, 255)
 
-# logo.svg, viewBox 0 0 500 149: each shape as its four corners.
 MARK_W, MARK_H = 500.0, 148.289
 SHAPES = [
     [(49.4297, 98.8593), (119.772, 98.8593), (70.3422, 148.289), (0, 148.289)],
@@ -47,13 +46,9 @@ def draw(size: int, mark_width_ratio: float, background) -> Image.Image:
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
-    # Full-bleed icon for iOS and legacy Android. The stores mask the corners.
     draw(1024, 0.62, BACKGROUND).save(OUT / "icon-only.png")
-    # Android adaptive icon: launchers crop to the centre 66%, so the mark
-    # stays inside that safe zone on a transparent foreground.
     draw(1024, 0.46, (0, 0, 0, 0)).save(OUT / "icon-foreground.png")
     Image.new("RGBA", (1024, 1024), BACKGROUND).save(OUT / "icon-background.png")
-    # Splash: a small mark centred; the rest is background on every aspect ratio.
     splash = draw(2732, 0.22, BACKGROUND)
     splash.save(OUT / "splash.png")
     splash.save(OUT / "splash-dark.png")

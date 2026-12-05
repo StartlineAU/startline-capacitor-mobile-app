@@ -28,6 +28,14 @@ Capacitor 8 shell around the live Startline site. Read `README.md` first.
   ignored by git and must not be edited.
 - **App ID `com.startlineau.app` is permanent** once a build is in a store.
 
+## Comments
+
+- Treat comments as tech debt. If code needs a comment to explain it, rename,
+  restructure, type it or add a test instead.
+- Do not add narrative comments or commented-out code.
+- Keep comments only for tool directives, licence notices, generated-file
+  markers and externally consumed API documentation.
+
 ## Commands
 
 ```

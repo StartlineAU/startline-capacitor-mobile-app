@@ -62,8 +62,6 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<!-- Social sign-in callback: Cognito's hosted page runs in
-	     SFSafariViewController and returns to com.startlineau.app://auth/... -->
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>

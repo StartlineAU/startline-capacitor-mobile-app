@@ -7,20 +7,13 @@ android {
         applicationId "com.startlineau.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        // CI sets VERSION_CODE from the run number so every upload is higher
-        // than the last; local builds are 1. versionName is the release name.
         versionCode((System.getenv("VERSION_CODE") ?: "1").toInteger())
         versionName "0.1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
-             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
-             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // Release signing comes from the environment, never from the repo. CI writes
-    // the upload keystore from a secret and sets these; without them a release
-    // build is left unsigned, which is fine for local checks.
     signingConfigs {
         release {
             def keystore = System.getenv("ANDROID_KEYSTORE_PATH")

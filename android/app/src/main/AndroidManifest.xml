@@ -20,9 +20,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Social sign-in callback. Cognito's hosted page runs in Custom
-                 Tabs (Google refuses embedded webviews) and returns here; the
-                 web app's appUrlOpen listener finishes sign-in in the webview. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -30,8 +27,6 @@
                 <data android:scheme="com.startlineau.app" android:host="auth" />
             </intent-filter>
 
-            <!-- App Links: startlineau.com links open the app. Verified against
-                 /.well-known/assetlinks.json served by the web app. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -54,8 +49,6 @@
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
         </provider>
     </application>
-
-    <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
 </manifest>
